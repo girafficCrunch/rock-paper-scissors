@@ -22,7 +22,7 @@ function playRound(humanChoice, computerChoice) {
   console.log(`Computer: ${computerChoice}`);
   //IF tie declare a draw
   if (humanChoice == computerChoice) {
-    console.log("It's a draw!");
+    result.textContent = "It's a draw!";
   }
 
   //IF human wins
@@ -31,7 +31,7 @@ function playRound(humanChoice, computerChoice) {
     (humanChoice == "scissors") & (computerChoice == "paper") ||
     (humanChoice == "paper") & (computerChoice == "rock")
   ) {
-    console.log("Player wins!");
+    result.textContent = "Player wins!";
     humanScore++;
   }
   //IF computer wins
@@ -40,10 +40,10 @@ function playRound(humanChoice, computerChoice) {
     (humanChoice == "scissors") & (computerChoice == "rock") ||
     (humanChoice == "paper") & (computerChoice == "scissors")
   ) {
-    console.log("Computer wins!");
+    result.textContent = "Computer wins!";
     computerScore++;
   }
-  console.log(`Score: ${humanScore} - ${computerScore}`);
+  score.textContent = `Score: ${humanScore} - ${computerScore}`;
 }
 
 document.addEventListener('click', (event) => {
@@ -62,7 +62,18 @@ document.addEventListener('click', (event) => {
     }
 })
 
+const scoreboard = document.querySelector('#scoreboard');
+const gameStatus = document.createElement('p');
+const result = document.createElement('p');
+const score = document.createElement('p');
+
+
 function playGame(humanSelection) {
     let computerSelection = getComputerChoice();
+    gameStatus.textContent = `Player chose ${humanSelection}, Computer chose ${computerSelection}...`;
+    scoreboard.appendChild(gameStatus);
     playRound(humanSelection, computerSelection);
+    scoreboard.appendChild(result);
+    scoreboard.appendChild(score);
 }
+//announce a winner of the game once one player reaches 5 points.
