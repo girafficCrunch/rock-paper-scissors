@@ -48,7 +48,6 @@ function playRound(humanChoice, computerChoice) {
 
 document.addEventListener('click', (event) => {
   let target = event.target;
-  scoreboard.replaceChildren();
   switch(target.id) {
       case 'rock':
           playGame('rock');
@@ -77,6 +76,7 @@ const final = document.createElement('h2');
 
 
 function playGame(humanSelection) {
+    scoreboard.replaceChildren();
     let computerSelection = getComputerChoice();
     gameStatus.textContent = `Player chose ${humanSelection}, Computer chose ${computerSelection}...`;
     scoreboard.appendChild(gameStatus);
