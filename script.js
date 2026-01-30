@@ -47,25 +47,33 @@ function playRound(humanChoice, computerChoice) {
 }
 
 document.addEventListener('click', (event) => {
-    let target = event.target;
-
-    switch(target.id) {
-        case 'rock':
-            playGame('rock');
-            break;
-        case 'paper':
-            playGame('paper');
-            break;
-        case 'scissors':
-            playGame('scissors');
-            break;
-    }
+  let target = event.target;
+  scoreboard.replaceChildren();
+  switch(target.id) {
+      case 'rock':
+          playGame('rock');
+          break;
+      case 'paper':
+          playGame('paper');
+          break;
+      case 'scissors':
+          playGame('scissors');
+          break;
+  }
+  if (humanScore === 5 || computerScore === 5) {
+    const winner = humanScore > computerScore ? "Player" : "Computer";
+    final.textContent = `${winner} wins the game!`;
+    scoreboard.replaceChildren(final);
+    humanScore = 0;
+    computerScore = 0;
+  }
 })
 
 const scoreboard = document.querySelector('#scoreboard');
 const gameStatus = document.createElement('p');
 const result = document.createElement('p');
 const score = document.createElement('p');
+const final = document.createElement('h2');
 
 
 function playGame(humanSelection) {
@@ -76,4 +84,4 @@ function playGame(humanSelection) {
     scoreboard.appendChild(result);
     scoreboard.appendChild(score);
 }
-//announce a winner of the game once one player reaches 5 points.
+
